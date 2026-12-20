@@ -1,7 +1,7 @@
 {
-  "tag": "build-20261220123429",
-  "version": "2.3.1",
-  "sha256": "43775606DCCF0083982B81D3182C1686DE2113EC286F9FA377AC0D2526BF4861",
+  "tag": "build-20261220123850",
+  "sha256": "AEF670FA198697D20B797EB53F36F52826D5E556B669599579C14188560CBEA7",
   "bytes": 482742236,
-  "asset": "Run.It.Back.html"
+  "asset": "Run.It.Back.html",
+  "version": "2.3.2"
 }
