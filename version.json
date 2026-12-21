@@ -1,7 +1,7 @@
 {
-  "bytes": 482861314,
-  "sha256": "CBF76AADCA12BFB8A292F8AA4CCB9FE9A8AF895856A6B43C0598DA0622B57854",
-  "tag": "build-20261221081228",
-  "version": "2.5.10",
-  "asset": "Run.It.Back.html"
+  "sha256": "6F63FC1BC9D03C3941D5FBC5B4DDDA87CA5142F6CEB7B71BD693C96BFB798D66",
+  "tag": "build-20261221082327",
+  "asset": "Run.It.Back.html",
+  "version": "2.6",
+  "bytes": 482861566
 }
