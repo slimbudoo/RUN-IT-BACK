@@ -56,7 +56,7 @@ final class Deck: NSView {
     struct Key { var name: String; var r: CGRect; var hint: String; var travel: CGFloat; var states: Bool; var act: () -> Void; var up = CALayer(), hot = CALayer(), down = CALayer(), box = CALayer(), y: CGFloat = 0, hotA: CGFloat = 0, downA: CGFloat = 0 }
     static let W: CGFloat = 1000, H: CGFloat = 760, Up: CGFloat = 90; let works: Works, k: CGFloat; var keys: [Key] = []; let all = CALayer(), box = CALayer(), boom = CALayer(), lcd = CALayer(), word = CALayer(), playOff = CALayer(), logo = CALayer()
     var sharp = CALayer(), smear = CALayer(), shutter = CALayer(), glow = CALayer(), head = CALayer(), lid = CALayer(), wheel = CALayer(), cogs: [CALayer] = []; let ratio: [CGFloat] = [0.6, -0.6 * 26 / 18, 0.6 * 26 / 12, -0.6, 0.6 * 26 / 18, -0.6], offset: [CGFloat] = [0, 4, 0, 3, 0, 0]
-    var life = 0.0, spin = 0.0, speed = 0.0, headAt = 0.0, leaving = -1.0, tipFor = 0.0, dread = 0.0, wheelV = 0.0, wheelA = 0.0, lcdAt = 0.0, loaded = 0.0, beat = 0, tip = "", page = "", note = -1, last = CACurrentMediaTime(), over = -1, held = -1, scratching = false, turning = false, grabbed = CGPoint.zero, angle = 0.0, slide = 0.0, wait = 0.0, wasSmall = "", bands = [Double](repeating: 0, count: 9), wordNow = "", mute = UserDefaults.standard.bool(forKey: "mute"), gone = 0.0, hidden = false, tried = false, shots = 0
+    var life = 0.0, spin = 0.0, speed = 0.0, headAt = 0.0, leaving = -1.0, tipFor = 0.0, dread = 0.0, wheelV = 0.0, wheelA = 0.0, lcdAt = 0.0, loaded = 0.0, beat = 0, tip = "", page = "", note = -1, last = CACurrentMediaTime(), over = -1, held = -1, scratching = false, turning = false, grabbed = CGPoint.zero, angle = 0.0, slide = 0.0, wait = 0.0, wasSmall = "", bands = [Double](repeating: 0, count: 9), wordNow = "", mute = UserDefaults.standard.bool(forKey: "mute"), gone = 0.0, tucked = false, tried = false, shots = 0
     override var isFlipped: Bool { true }; override var acceptsFirstResponder: Bool { true }; override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true }
 
     static var cache: [String: CGImage] = [:]; static func art(_ n: String) -> CGImage? { if let c = cache[n] { return c }; guard let u = Bundle.main.url(forResource: n, withExtension: "png", subdirectory: "Art"), let s = CGImageSourceCreateWithURL(u as CFURL, nil), let i = CGImageSourceCreateImageAtIndex(s, 0, nil) else { return nil }; cache[n] = i; return i }
@@ -113,7 +113,7 @@ final class Deck: NSView {
     func rot(_ l: CALayer, _ a: Double) { l.transform = CATransform3DMakeRotation(CGFloat(a.truncatingRemainder(dividingBy: 360)) * .pi / 180, 0, 0, 1) }
     func tick() {
         let now = CACurrentMediaTime(), dt = min(0.05, now - last); last = now; CATransaction.begin(); CATransaction.setDisableActions(true); step(dt); CATransaction.commit(); if leaving > 1.08 { NSApp.terminate(nil) }
-        if works.playing { gone += dt; if gone > 1.6 && !hidden { hidden = true; NSApp.hide(nil) } } else { gone = 0; if hidden { hidden = false; NSApp.unhide(nil); NSApp.activate(ignoringOtherApps: true) } }
+        if works.playing { gone += dt; if gone > 1.6 && !tucked { tucked = true; NSApp.hide(nil) } } else { gone = 0; if tucked { tucked = false; NSApp.unhide(nil); NSApp.activate(ignoringOtherApps: true) } }
         if args.contains("-quietplay") && !tried && life > 5 && works.canPlay { tried = true; go() }
     }
     func step(_ dt: Double) {
