@@ -68,7 +68,7 @@ final class Deck: NSView {
     required init?(coder: NSCoder) { fatalError() }
     func build() {
         all.bounds = CGRect(x: 0, y: 0, width: Deck.W, height: Deck.H); all.position = CGPoint(x: bounds.midX, y: bounds.midY); all.isGeometryFlipped = false; layer!.addSublayer(all)
-        add("eject", CGRect(x: 520, y: 48, width: 74, height: 44), "EJECT AND CLOSE", 13, false) { [unowned self] in leave() }; add("hold", CGRect(x: 600, y: 48, width: 58, height: 44), "HIDE, KEEP UPDATING", 13, false) { NSApp.hide(nil) }
+        add("eject", CGRect(x: 520, y: 48, width: 74, height: 44), "QUIT", 13, false) { [unowned self] in leave() }; add("hold", CGRect(x: 600, y: 48, width: 58, height: 44), "HIDE, KEEP UPDATING", 13, false) { NSApp.hide(nil) }
         _ = pic("works", 0, 0, 1000, 690, in: all); let r: [CGFloat] = [38, 28.2, 20.4]; for (n, x, y) in [(1, 560, 481), (2, 602, 498), (3, 628, 471), (1, 664, 485), (2, 706, 467), (1, 748, 487)] { let q = r[n - 1]; cogs.append(pic("gear\(n)", CGFloat(x) - q, CGFloat(y) - q, q * 2, q * 2, in: all)) }
         let tray = plain(all), m = CAShapeLayer(), hole = CGMutablePath(); hole.addRoundedRect(in: CGRect(x: 72, y: 130 + Deck.Up, width: 412, height: 412), cornerWidth: 34, cornerHeight: 34); hole.addRect(CGRect(x: 40, y: 0, width: 470, height: Deck.Up + 87)); m.path = hole; tray.mask = m
         box.anchorPoint = .zero; box.bounds = tray.bounds; box.position = .zero; tray.addSublayer(box); _ = pic("cart", 70, 128, 416, 416, in: box); sharp = pic("disc", 94, 152, 368, 368, in: box); smear = pic("disc_blur", 94, 152, 368, 368, in: box); _ = pic("disc_light", 94, 152, 368, 368, in: box); shutter = pic("shutter", 398, 274, 82, 126, in: box)
